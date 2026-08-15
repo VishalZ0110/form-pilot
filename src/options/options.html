@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Form Pilot — Settings</title>
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --card: #ffffff;
+        --border: #e2e5ea;
+        --text: #1f2430;
+        --muted: #6b7280;
+        --accent: #2563eb;
+        --accent-soft: #eff4ff;
+        --green: #1e7e34;
+        --green-soft: #e6f4ea;
+        --red: #b71c1c;
+        --red-soft: #fdecea;
+        --amber: #92600a;
+        --amber-soft: #fff6e0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 24px 16px 80px;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.45;
+      }
+      header.page {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 4px;
+      }
+      h1 { font-size: 22px; margin: 0; }
+      .tagline { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
+      section {
+        margin-top: 16px;
+        padding: 18px 20px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+      section > h2 {
+        font-size: 16px;
+        margin: 0 0 4px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .section-desc { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 16px;
+      }
+      .grid .full { grid-column: 1 / -1; }
+      label.field { display: block; margin: 10px 0 4px; font-size: 13px; color: var(--text); }
+      label.check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        margin: 12px 0 4px;
+        cursor: pointer;
+      }
+      input, textarea, select {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font: inherit;
+        background: #fff;
+        color: var(--text);
+      }
+      input:focus, textarea:focus, select:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+      textarea { resize: vertical; min-height: 54px; }
+      input[type="checkbox"] { width: auto; }
+      .badge {
+        font-size: 11px;
+        padding: 1px 8px;
+        border-radius: 10px;
+        margin-left: 6px;
+        vertical-align: middle;
+        white-space: nowrap;
+        font-weight: 600;
+      }
+      .badge.private { background: var(--red-soft); color: var(--red); }
+      .badge.shared { background: var(--green-soft); color: var(--green); }
+      .badge.amber { background: var(--amber-soft); color: var(--amber); }
+      .legend {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin: 4px 0 0;
+      }
+      .legend .badge { margin-left: 4px; }
+      .row-card {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        background: #fbfcfd;
+      }
+      .row-card .row-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      .row-card .row-title { font-size: 13px; font-weight: 600; color: var(--muted); }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--text);
+        padding: 7px 14px;
+        border-radius: 8px;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      button.small { padding: 4px 10px; font-size: 13px; }
+      button.danger { color: var(--red); border-color: #f0c4c4; }
+      button.link { border: none; background: none; color: var(--accent); padding: 4px 6px; }
+      .toolbar { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+      .status { font-size: 13px; margin-top: 10px; min-height: 16px; }
+      .muted { color: var(--muted); font-size: 13px; }
+      .empty { color: var(--muted); font-size: 13px; padding: 6px 0; }
+      .helper { color: var(--muted); font-size: 12.5px; margin: 4px 0 0; }
+      .hr { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+      details.adv {
+        margin-top: 14px;
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        padding: 10px 14px;
+      }
+      details.adv summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+      select.mini, input.mini { width: auto; }
+      @media (max-width: 640px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page">
+      <div>
+        <h1>Form Pilot — Settings</h1>
+        <p class="tagline">Form Pilot keeps your profile on this device.</p>
+      </div>
+    </header>
+
+    <div class="legend" style="margin:12px 2px;flex-direction:column;gap:8px">
+      <span>Information marked <span class="badge shared">Shared with AI</span> may be sent to your configured AI assistant to help understand the form and suggest an answer. Information marked <span class="badge private">Private</span> is never sent to the AI — Form Pilot keeps it on your device and fills it into the form locally when needed.</span>
+      <span style="display:flex;gap:18px;flex-wrap:wrap">
+        <span><span class="badge shared">Shared with AI</span> May be sent to the AI to help answer the form</span>
+        <span><span class="badge private">Private</span> Never sent to the AI; filled in locally on your device</span>
+      </span>
+    </div>
+
+    <!-- ================= AI / LLM ================= -->
+    <section id="llm-settings">
+      <h2>AI assistant</h2>
+      <p class="section-desc">Your AI assistant reads the form fields and the profile information marked <span class="badge shared">Shared with AI</span> to suggest answers. Information marked <span class="badge private">Private</span> is never sent to the AI. Form Pilot fills private values into the form locally on your device.</p>
+      <div class="grid">
+        <div class="full">
+          <label class="field">Assistant address (base URL)</label>
+          <input id="llm-base-url" placeholder="https://api.openai.com/v1" />
+          <p class="helper">The base URL of your OpenAI-compatible AI endpoint.</p>
+        </div>
+        <div class="full">
+          <label class="field">API key</label>
+          <input id="llm-api-key" type="password" placeholder="optional for local assistants" />
+          <p class="helper">Stored only on this device and sent only to the AI endpoint you configure. Leave empty if your local AI endpoint does not require a key.</p>
+        </div>
+        <div class="full">
+          <label class="field">Model name</label>
+          <input id="llm-model-id" placeholder="e.g. gpt-4o, llama3.1:8b, gemma-2-27b-it" />
+          <p class="helper">Enter the model name supported by your configured AI endpoint.</p>
+        </div>
+        <div>
+          <label class="field">Request timeout (seconds)</label>
+          <input id="llm-timeout" type="number" min="5" step="5" value="120" placeholder="120" style="width:120px" />
+          <p class="helper">How long Form Pilot should wait for the AI to return an answer before giving up.</p>
+        </div>
+      </div>
+      <hr class="hr" />
+      <h3 style="margin:4px 0 2px;font-size:14px">Filling behaviour</h3>
+      <label class="check">
+        <input id="autofill-hi" type="checkbox" />
+        Pre-select high-confidence answers for review
+      </label>
+      <p class="helper">When enabled, answers at or above the high-confidence threshold are pre-selected in the review panel. Lower-confidence answers are left for you to review. Nothing is filled until you click “Fill selected.”</p>
+      <label class="field">High-confidence threshold (0–1)</label>
+      <input id="threshold" type="number" min="0" max="1" step="0.05" style="width:120px" />
+      <p class="helper">Answers at or above this level are pre-selected for review when the option above is enabled. A higher value means Form Pilot is more cautious.</p>
+      <div class="toolbar">
+        <button id="test-conn">Test connection</button>
+        <button id="save-llm" class="primary">Save AI settings</button>
+      </div>
+      <div id="llm-status" class="status"></div>
+    </section>
+
+    <!-- ================= PERSONAL ================= -->
+    <section id="personal">
+      <h2>Personal details</h2>
+      <p class="section-desc">Your name and contact details are private and never sent to the AI. Other information in this section is shared so the AI can answer questions about your background and eligibility.</p>
+      <div class="grid">
+        <div>
+          <label class="field">First name <span class="badge private">Private</span></label>
+          <input id="pf-first" />
+        </div>
+        <div>
+          <label class="field">Middle name <span class="badge private">Private</span></label>
+          <input id="pf-middle" />
+        </div>
+        <div>
+          <label class="field">Last name <span class="badge private">Private</span></label>
+          <input id="pf-last" />
+        </div>
+        <div>
+          <label class="field">Gender <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-gender" list="gender-options" placeholder="e.g. Prefer not to say" />
+        </div>
+        <div>
+          <label class="field">Email <span class="badge private">Private</span></label>
+          <input id="pf-email" type="email" />
+        </div>
+        <div>
+          <label class="field">Phone <span class="badge private">Private</span></label>
+          <input id="pf-phone" />
+        </div>
+        <div>
+          <label class="field">Veteran status <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-veteran" list="yes-no-options" />
+        </div>
+        <div>
+          <label class="field">Disability status <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-disability" list="yes-no-options" />
+        </div>
+      </div>
+      <datalist id="gender-options">
+        <option>Male</option><option>Female</option><option>Non-binary</option>
+        <option>Prefer not to say</option><option>Other</option>
+      </datalist>
+      <datalist id="yes-no-options">
+        <option>Yes</option><option>No</option><option>Prefer not to say</option>
+      </datalist>
+      <div class="toolbar"><button id="save-personal" class="primary">Save personal details</button></div>
+      <div id="personal-status" class="status"></div>
+    </section>
+
+    <!-- ================= ADDRESS ================= -->
+    <section id="address">
+      <h2>Address</h2>
+      <p class="section-desc">Your street address and postal code are private and never sent to the AI. Your city, state/region, and country are shared so the AI can answer location and work-location questions.</p>
+      <div class="grid">
+        <div class="full">
+          <label class="field">Street address <span class="badge private">Private</span></label>
+          <input id="pf-addr-line1" />
+        </div>
+        <div class="full">
+          <label class="field">Address line 2 <span class="badge private">Private</span></label>
+          <input id="pf-addr-line2" />
+        </div>
+        <div>
+          <label class="field">City <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-city" />
+        </div>
+        <div>
+          <label class="field">State / region <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-state" />
+        </div>
+        <div>
+          <label class="field">Zip / postal code <span class="badge private">Private</span></label>
+          <input id="pf-zip" />
+        </div>
+        <div>
+          <label class="field">Country <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-country" />
+        </div>
+      </div>
+      <div class="toolbar"><button id="save-address" class="primary">Save address</button></div>
+      <div id="address-status" class="status"></div>
+    </section>
+
+    <!-- ================= COMPENSATION ================= -->
+    <section id="compensation">
+      <h2>Compensation</h2>
+      <p class="section-desc">Your compensation information is private and never sent to the AI. Form Pilot only uses these values when a form asks for compensation or salary information.</p>
+      <div class="grid">
+        <div>
+          <label class="field">Current compensation (CTC) <span class="badge private">Private</span></label>
+          <input id="pf-current-ctc" placeholder="e.g. ₹15 LPA / $90,000" />
+        </div>
+        <div>
+          <label class="field">Expected compensation (CTC) <span class="badge private">Private</span></label>
+          <input id="pf-expected-ctc" placeholder="e.g. ₹25 LPA / $120,000" />
+        </div>
+      </div>
+      <div class="toolbar"><button id="save-compensation" class="primary">Save compensation</button></div>
+      <div id="compensation-status" class="status"></div>
+    </section>
+
+    <!-- ================= WORK AUTH ================= -->
+    <section id="work-auth">
+      <h2>Work authorization &amp; notice</h2>
+      <p class="section-desc">Shared with the AI so it can answer questions about your work authorization, availability, and eligibility.</p>
+      <div class="grid">
+        <div>
+          <label class="field">Work authorization <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-workauth" list="auth-options" placeholder="e.g. Citizen" />
+        </div>
+        <div>
+          <label class="field">Notice period <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-notice" placeholder="e.g. 30 days" />
+        </div>
+        <div>
+          <label class="field">Last working day <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-lastworkingday" placeholder="e.g. 2026-09-01 / end of month / immediately" />
+        </div>
+        <div class="full">
+          <label class="field">Authorization details (optional) <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-workauth-details" placeholder="e.g. Open work permit, valid until 2027" />
+        </div>
+      </div>
+      <datalist id="auth-options">
+        <option>Citizen</option><option>Permanent resident</option>
+        <option>Work permit</option><option>Visa required</option><option>Other</option>
+      </datalist>
+      <div class="toolbar"><button id="save-work-auth" class="primary">Save</button></div>
+      <div id="work-auth-status" class="status"></div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section id="education">
+      <h2>Education</h2>
+      <p class="section-desc">Shared with the AI so it can answer questions about your education, qualifications, degree, and field of study.</p>
+      <div id="education-list"></div>
+      <button id="add-education" class="link">+ Add education</button>
+      <div class="toolbar"><button id="save-education" class="primary">Save education</button></div>
+      <div id="education-status" class="status"></div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience">
+      <h2>Work experience</h2>
+      <p class="section-desc">Shared with the AI so it can answer questions about your previous roles, companies, responsibilities, and experience. Only add information you are comfortable sharing.</p>
+      <div id="experience-list"></div>
+      <button id="add-experience" class="link">+ Add experience</button>
+      <div class="toolbar"><button id="save-experience" class="primary">Save experience</button></div>
+      <div id="experience-status" class="status"></div>
+    </section>
+
+    <!-- ================= LINKS ================= -->
+    <section id="links">
+      <h2>Links</h2>
+      <p class="section-desc">Shared with the AI so it can recognize and fill fields asking for your LinkedIn, GitHub, portfolio, website, or other professional links.</p>
+      <div class="grid">
+        <div>
+          <label class="field">LinkedIn <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-linkedin" type="url" placeholder="https://linkedin.com/in/…" />
+        </div>
+        <div>
+          <label class="field">GitHub <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-github" type="url" placeholder="https://github.com/…" />
+        </div>
+        <div>
+          <label class="field">Portfolio <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-portfolio" type="url" />
+        </div>
+        <div>
+          <label class="field">Website <span class="badge shared">Shared with AI</span></label>
+          <input id="pf-website" type="url" />
+        </div>
+      </div>
+      <div class="toolbar"><button id="save-links" class="primary">Save links</button></div>
+      <div id="links-status" class="status"></div>
+    </section>
+
+    <!-- ================= GOV IDS ================= -->
+    <section id="gov-ids">
+      <h2>Identification</h2>
+      <p class="section-desc">Private. Identification numbers are stored only on this device and are never sent to the AI. Form Pilot fills them into the form locally when needed.</p>
+      <div id="govids-list"></div>
+      <button id="add-govid" class="link">+ Add ID</button>
+      <div class="toolbar"><button id="save-govids" class="primary">Save identification</button></div>
+      <div id="govids-status" class="status"></div>
+    </section>
+
+    <!-- ================= BANK ================= -->
+    <section id="bank">
+      <h2>Bank details</h2>
+      <p class="section-desc">Private. Bank details are stored only on this device and are never sent to the AI. Form Pilot fills them into the form locally when needed.</p>
+      <div id="bank-list"></div>
+      <button id="add-bank" class="link">+ Add bank detail</button>
+      <div class="toolbar"><button id="save-bank" class="primary">Save bank details</button></div>
+      <div id="bank-status" class="status"></div>
+    </section>
+
+    <!-- ================= CUSTOM FIELDS ================= -->
+    <section id="custom-fields">
+      <h2>Custom answers</h2>
+      <p class="section-desc">Add information that does not fit into the sections above, such as answers to recurring application questions. For each answer, choose whether the AI can see it or whether it should remain private.</p>
+      <div id="custom-list"></div>
+      <button id="add-custom" class="link">+ Add custom answer</button>
+      <div class="toolbar"><button id="save-custom" class="primary">Save custom answers</button></div>
+      <div id="custom-status" class="status"></div>
+    </section>
+
+    <!-- ================= CONFIRMATIONS ================= -->
+    <section id="confirmations">
+      <h2>Always ask before filling</h2>
+      <p class="section-desc">Choose questions that you always want to review before Form Pilot fills them, even when the AI considers the answer high-confidence. This is an extra safety preference and does not change which information is shared with the AI.</p>
+      <label class="check"><input id="cf-gender" type="checkbox" /> Gender</label>
+      <label class="check"><input id="cf-veteran" type="checkbox" /> Veteran status</label>
+      <label class="check"><input id="cf-disability" type="checkbox" /> Disability status</label>
+      <div class="toolbar"><button id="save-confirms" class="primary">Save preferences</button></div>
+      <div id="confirms-status" class="status"></div>
+    </section>
+
+    <!-- ================= FILES ================= -->
+    <section id="files">
+      <h2>Documents</h2>
+      <p class="section-desc">Upload your resume, cover letter, or other documents to help Form Pilot answer questions about your experience and skills. Form Pilot extracts the document's text on your device. You can review and edit the extracted text and choose whether it can be shared with the AI. <b>The original file is never sent to the AI.</b></p>
+      <p class="helper">Before sharing a document with the AI, remove any sensitive information you do not want it to see, such as your phone number, email address, home address, government IDs, or other private details.</p>
+      <div id="file-list"></div>
+      <div class="grid">
+        <div>
+          <label class="field">Label</label>
+          <input id="file-label" placeholder="e.g. Resume, Cover Letter" />
+        </div>
+        <div>
+          <label class="field">File</label>
+          <input id="file-pick" type="file" />
+        </div>
+      </div>
+      <div class="toolbar"><button id="file-add" class="primary">Add document</button></div>
+      <div id="file-status" class="status"></div>
+    </section>
+
+    <!-- ================= COMPANY HISTORY ================= -->
+    <section id="company-history">
+      <h2>Company history</h2>
+      <p class="section-desc">Record companies you have worked at, or companies you have not worked at. Form Pilot uses this information to answer questions such as "Have you worked at X?" without needing to ask the AI each time.</p>
+      <div id="company-list"></div>
+      <div class="grid">
+        <div>
+          <label class="field">Company name</label>
+          <input id="company-name" />
+        </div>
+        <div>
+          <label class="field">Note (optional)</label>
+          <input id="company-note" placeholder="e.g. 2019–2022, backend engineering" />
+        </div>
+      </div>
+      <label class="check"><input id="company-worked" type="checkbox" checked /> I have worked here</label>
+      <div class="toolbar"><button id="company-save" class="primary">Save company</button></div>
+      <div id="company-status" class="status"></div>
+    </section>
+
+    <!-- ================= CORRECTIONS ================= -->
+    <section id="corrections">
+      <h2>Learned corrections</h2>
+      <p class="section-desc">When you correct an answer, Form Pilot can remember your correction for that specific site and field. The saved answer is reused on future visits, so Form Pilot does not need to ask the AI again. You stay in control of these saved answers and can remove them at any time.</p>
+      <div id="correction-list"></div>
+      <div id="correction-status" class="status"></div>
+    </section>
+
+    <script type="module" src="/src/options/options.ts"></script>
+  </body>
+</html>

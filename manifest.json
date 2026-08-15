@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Form Pilot",
+  "version": "0.1.0",
+  "description": "Fills job application and general web forms using your saved profile and an LLM you configure.",
+  "permissions": ["storage", "activeTab", "scripting", "commands"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Fill this form"
+  },
+  "options_page": "src/options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/index.ts"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "trigger-fill": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+F",
+        "mac": "Command+Shift+F"
+      },
+      "description": "Extract and fill form on this page"
+    }
+  }
+}

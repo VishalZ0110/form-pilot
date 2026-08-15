@@ -1,0 +1,25 @@
+{
+  "name": "formpilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fills job application and general web forms using your saved profile and an LLM you configure.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "idb": "^8.0.0",
+    "mammoth": "^1.12.1",
+    "pdfjs-dist": "^6.2.108"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "2.7.1",
+    "@types/chrome": "^0.0.287",
+    "tsx": "^4.23.12",
+    "typescript": "^5.6.3",
+    "vite": "^7.0.0"
+  }
+}
